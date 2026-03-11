@@ -3,11 +3,16 @@
 /**
  * Node.js CLI Calculator
  * 
- * Supported Operations:
+ * Supported Basic Operations:
  * - Addition (+)
  * - Subtraction (-)
  * - Multiplication (*)
  * - Division (/)
+ * 
+ * Supported Advanced Operations:
+ * - Modulo (%)
+ * - Exponentiation (^)
+ * - Square Root (√)
  * 
  * Usage: node calculator.js <number1> <operator> <number2>
  * Example: node calculator.js 10 + 5
@@ -41,9 +46,55 @@ function calculate(a, operator, b) {
       }
       return a / b;
     
+    // Modulo operation
+    case '%':
+      if (b === 0) {
+        throw new Error('Cannot perform modulo with zero divisor');
+      }
+      return a % b;
+    
+    // Exponentiation operation
+    case '^':
+      return Math.pow(a, b);
+    
     default:
-      throw new Error(`Unsupported operator: ${operator}. Supported operators are: +, -, *, /`);
+      throw new Error(`Unsupported operator: ${operator}. Supported operators are: +, -, *, /, %, ^`);
   }
+}
+
+/**
+ * Calculates the modulo (remainder) of a divided by b
+ * @param {number} a - The dividend
+ * @param {number} b - The divisor
+ * @returns {number} The remainder of a divided by b
+ */
+function modulo(a, b) {
+  if (b === 0) {
+    throw new Error('Cannot perform modulo with zero divisor');
+  }
+  return a % b;
+}
+
+/**
+ * Calculates the power of base raised to exponent
+ * @param {number} base - The base number
+ * @param {number} exponent - The exponent
+ * @returns {number} The result of base raised to the exponent
+ */
+function power(base, exponent) {
+  return Math.pow(base, exponent);
+}
+
+/**
+ * Calculates the square root of a number
+ * @param {number} n - The number to find the square root of
+ * @returns {number} The square root of n
+ */
+function squareRoot(n) {
+  if (n < 0) {
+    throw new Error('Cannot calculate square root of a negative number');
+  }
+  return Math.sqrt(n);
 }
 
 /**
@@ -55,7 +106,7 @@ function main() {
   if (args.length !== 3) {
     console.error('Invalid number of arguments');
     console.error('Usage: node calculator.js <number1> <operator> <number2>');
-    console.error('Supported operators: +, -, *, /');
+    console.error('Supported operators: +, -, *, /, %, ^');
     console.error('Example: node calculator.js 10 + 5');
     process.exit(1);
   }
@@ -81,8 +132,8 @@ function main() {
   }
 }
 
-// Export the calculate function for testing
-module.exports = { calculate };
+// Export the functions for testing
+module.exports = { calculate, modulo, power, squareRoot };
 
 // Run the calculator only if this file is executed directly
 if (require.main === module) {
